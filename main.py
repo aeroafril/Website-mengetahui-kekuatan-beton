@@ -8,7 +8,6 @@ app = Flask(__name__)
 basedir = os.path.abspath(os.path.dirname(__file__))
 modelPath = os.path.join(basedir, 'model', 'modelKBD-regresi.pkl')
 
-# Memuat model
 try:
     RGSModel = joblib.load(modelPath)
     print("Model Regresi berhasil dimuat")
@@ -32,7 +31,6 @@ def predict():
 
         hasil = RGSModel.predict(input_array)
 
-        # Mengambil nilai prediksi
         hasilPrediksi = float(np.asarray(hasil).flatten()[0])
 
         return jsonify({
